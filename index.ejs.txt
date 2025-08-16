@@ -1,0 +1,56 @@
+<!-- views/index.ejs -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ゆめポスト</title>
+  <link rel="stylesheet" href="/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header>
+    <h1>🌈 ゆめポスト</h1>
+    <p>現在 <strong><%= count %></strong> 件の夢が投稿されています。</p>
+  </header>
+
+  <section class="form-section">
+    <form action="/submit" method="POST">
+      <input type="text" name="name" placeholder="あなたの名前（ニックネーム可）" required>
+      <textarea name="dream" placeholder="あなたの夢を教えてください" required></textarea>
+      <input type="text" name="tags" placeholder="タグ（例：#起業, #留学）">
+      <button type="submit">夢を投稿する</button>
+    </form>
+  </section>
+
+  <section class="posts">
+    <% posts.forEach(post => { %>
+      <div class="post">
+        <p class="meta">👤 <%= post.name %>｜🕒 <%= new Date(post.createdAt._seconds * 1000).toLocaleString() %></p>
+        <p class="dream">"<%= post.dream %>"</p>
+        <p class="tags">
+          <% post.tags.forEach(tag => { %>
+            <span class="tag"><%= tag %></span>
+          <% }) %>
+        </p>
+
+        <form action="/like/<%= post.id %>" method="POST" class="like-form">
+          <button type="submit">❤️ <%= post.likes || 0 %></button>
+        </form>
+
+        <form action="/message/<%= post.id %>" method="POST" class="message-form">
+          <input type="text" name="message" placeholder="応援メッセージを書く">
+          <button type="submit">送信</button>
+        </form>
+
+        <ul class="messages">
+          <% (post.messages || []).forEach(msg => { %>
+            <li>💬 <%= msg %></li>
+          <% }) %>
+        </ul>
+
+        <a href="/edit/<%= post.id %>" class="edit-link">✏️ 編集する</a>
+      </div>
+    <% }) %>
+  </section>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!-- views/thanks.ejs -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ありがとう！</title>
+  <link rel="stylesheet" href="/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header>
+    <h1>🌟 ありがとう！</h1>
+    <p>あなたの夢が「ゆめポスト」に投稿されました！</p>
+  </header>
+
+  <section class="thanks">
+    <p>投稿を見た人が応援してくれるかもしれません✨</p>
+    <p><a href="/">トップページに戻る</a></p>
+  </section>
+</body>
+</html>
